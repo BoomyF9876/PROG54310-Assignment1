@@ -18,11 +18,11 @@ public:
 	void RunGame();
 
 private:
-	Shader* shaderColor = nullptr;
 	Shader* shaderDiffuse = nullptr;
 
-	Mesh* mesh = nullptr;
-	Mesh* meshLight = nullptr;
+	Mesh* meshSun = nullptr;
+	Mesh* meshEarth = nullptr;
+	Mesh* meshMoon = nullptr;
 
 	Camera* camera = nullptr;
 };

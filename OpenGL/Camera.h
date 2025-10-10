@@ -9,22 +9,19 @@ class Camera
 {
 public:
 	Camera(
+		const std::string& _filename,
 		Resolution _resolution,
-		glm::vec3 _eye = {1, 0, 0}, glm::vec3 _center = { 0, 0, 0 }, glm::vec3 _up = { 0, 1, 0 },
-		float _fov = 45.0f, float _near = 0.1f, float _far = 1000.0f
+		glm::vec3 _up = { 0, 1, 0 }
 	);
 	~Camera() = default;
 
 	void LookAt(const glm::vec3& _position, const glm::vec3& _lookAt, const glm::vec3& _up);
-	void SetProjection(Resolution _resolution);
 
 	glm::mat4 GetProjection() { return projection; }
 	glm::mat4 GetView() { return view; }
 	glm::vec3 GetPosition() { return position; }
 private:
-	float fov, near_plane, far_plane;
-	glm::vec3 eye, center, up;
-	glm::mat4 projection;
+	glm::mat4 projection = {};
 	glm::mat4 view = {};
 	glm::vec3 position = {};
 };

@@ -1,27 +1,21 @@
 #include "Camera.h"
 
 Camera::Camera(
+	const std::string& _filename,
 	Resolution _resolution,
-	glm::vec3 _eye, glm::vec3 _center, glm::vec3 _up,
-	float _fov, float _near, float _far
-):
-	fov(_fov), near_plane(_near), far_plane(_far), eye(_eye), center(_center), up(_up)
+	glm::vec3 _up
+)
 {
+	json::JSON settings = Get(LoadJson(_filename), "Camera");
+
 	projection = glm::perspective(
-		glm::radians(fov),
-		(float)_resolution.width / (float)_resolution.height,
-		near_plane,
-		far_plane
+		glm::radians(Get(settings, "fov").ToFloat()),
+		(double)_resolution.width / (double)_resolution.height,
+		Get(settings, "near").ToFloat(),
+		Get(settings, "far").ToFloat()
 	);
 
-	view = glm::lookAt(eye,center,up);
-}
-
-void Camera::SetProjection(Resolution _resolution) {
-	projection = glm::perspective(glm::radians(fov),
-		(float)_resolution.width / (float)_resolution.height,
-		near_plane,
-		far_plane);
+	view = glm::lookAt(LoadVec3FromJson(Get(settings, "Position")), LoadVec3FromJson(Get(settings, "LookAt")), _up);
 }
 
 void Camera::LookAt(const glm::vec3& _position, const glm::vec3& _lookAt, const glm::vec3& _up)

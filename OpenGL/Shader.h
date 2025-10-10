@@ -15,7 +15,6 @@ class Shader
 	GLuint attrTexCoords = 0;
 	GLuint attrTexTranslation = 0;
 	GLuint attrTexSampler1 = 0;
-	GLuint attrTexSampler2 = 0;
 
 	GLint result = GL_FALSE;
 	int infoLogLength = 0;
@@ -32,7 +31,6 @@ public:
 	GLuint GetAttrTexCoords() { return attrTexCoords; }
 	GLuint GetAttrTexTranslation() { return attrTexTranslation; }
 	GLuint GetTexSampler1() { return attrTexSampler1; }
-	GLuint GetTexSampler2() { return attrTexSampler2; }
 
 	void SetVec3(const char* _name, glm::vec3 _value);
 	void SetMat4(const char* _name, glm::mat4 _value);

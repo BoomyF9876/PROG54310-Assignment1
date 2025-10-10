@@ -7,6 +7,6 @@
   "SpecularColor" : { "r" : 3.0, "g" : 1.0, "b" : 1.0  },
   "Position" : { "x" : 0.0, "y" : 0.0, "z" : 0.0 },
   "Scale" : { "x" : 50.0, "y" : 50.0, "z" : 50.0 },
-  "RotationRate" : 0.005,
+  "RotationRate" : 0.0005,
   "LightColor" : { "r" : 1.0, "g" : 0.937, "b" : 0.058  }
 }

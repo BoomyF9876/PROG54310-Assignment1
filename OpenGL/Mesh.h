@@ -10,6 +10,7 @@
 class Mesh
 {
 public:
+	Mesh(const std::string& _settings);
 	~Mesh();
 
 	void SetPosition(glm::vec3 _position) { position = _position; }
@@ -31,11 +32,10 @@ public:
 private:
 	Shader* shader = nullptr;
 	Texture* texture1 = nullptr;
-	Texture* texture2 = nullptr;
 	GLuint vertexBuffer = 0;
 	GLuint indexBuffer = 0;
 	std::vector<GLfloat> vertexData;
-	std::vector<GLubyte> indexData;
+	std::vector<GLuint> indexData;
 	
 	glm::mat4 world = glm::mat4(1);
 	glm::vec3 position{ 0.0f, 0.0f, 0.0f };
@@ -47,6 +47,7 @@ private:
 	glm::vec3 cameraPosition{ 0, 0, 0 };
 
 	glm::vec2 texTranslation = glm::vec2(0.0);
+	json::JSON meshSettings;
 
 	void SetShaderVariables(glm::mat4 _pv);
 	void BindAttributes();
