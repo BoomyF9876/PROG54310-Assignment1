@@ -22,6 +22,10 @@ void Mesh::Create(Shader* _shader)
     {
         texture1->LoadTexture(Get(meshSettings, "DiffuseTexture").ToString());
     }
+    else
+    {
+        texture1->LoadTexture("../Assets/Textures/Pattern.png");
+    }
 
     json::JSON vertexArr = Get(meshSettings, "VertexData");
     json::JSON indexArr = Get(meshSettings, "IndexData");
