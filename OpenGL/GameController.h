@@ -18,6 +18,7 @@ public:
 	void RunGame();
 
 private:
+	Shader* shaderColor = nullptr;
 	Shader* shaderDiffuse = nullptr;
 
 	Mesh* meshSun = nullptr;

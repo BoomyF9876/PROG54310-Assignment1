@@ -17,22 +17,38 @@ namespace OpenGL {
 	public ref class ToolWindow : public System::Windows::Forms::Form
 	{
 	public:
-		static float RenderRedChannel;
-		static float RenderGreenChannel;
-		static float RenderBlueChannel;
-	private: System::Windows::Forms::CheckBox^ checkBoxRedChannel;
-	private: System::Windows::Forms::CheckBox^ checkBoxGreenChannel;
-	private: System::Windows::Forms::CheckBox^ checkBoxBlueChannel;
-	private: System::Windows::Forms::Label^ label1;
+		static float LightColorR;
+		static float LightColorG;
+		static float LightColorB;
+		static float EarthPositionX;
+		static float EarthPositionY;
+		static float EarthPositionZ;
+		static float SunRotation;
+	private: System::Windows::Forms::Label^ colorLabel;
+	private: System::Windows::Forms::Label^ rotationLabel;
+	private: System::Windows::Forms::Label^ positionLabel;
+	private: System::Windows::Forms::TrackBar^ rotationSlider;
+	
+	private: System::Windows::Forms::Label^ labelR;
+	private: System::Windows::Forms::Label^ labelG;
+	private: System::Windows::Forms::Label^ labelB;
+	
+	private: System::Windows::Forms::Label^ labelX;
+	private: System::Windows::Forms::Label^ labelY;
+	private: System::Windows::Forms::Label^ labelZ;
 
-	private: System::Windows::Forms::TrackBar^ rgbSlider;
+	private: System::Windows::Forms::TrackBar^ lightSliderR;
+	private: System::Windows::Forms::TrackBar^ lightSliderG;
+	private: System::Windows::Forms::TrackBar^ lightSliderB;
+
+	private: System::Windows::Forms::TrackBar^ earthSliderX;
+	private: System::Windows::Forms::TrackBar^ earthSliderY;
+	private: System::Windows::Forms::TrackBar^ earthSliderZ;
+
 	public:
 		ToolWindow(void)
 		{
 			InitializeComponent();
-			RenderRedChannel = checkBoxRedChannel->Checked;
-			RenderGreenChannel = checkBoxGreenChannel->Checked;
-			RenderBlueChannel = checkBoxBlueChannel->Checked;
 		}
 
 	protected:
@@ -53,19 +69,6 @@ namespace OpenGL {
 		/// </summary>
 		System::ComponentModel::Container ^components;
 
-	private: System::Void checkBoxRedChannel_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
-	{
-		RenderRedChannel = checkBoxRedChannel->Checked;
-	}
-	private: System::Void checkBoxGreenChannel_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
-	{
-		RenderGreenChannel = checkBoxGreenChannel->Checked;
-	}
-	private: System::Void checkBoxBlueChannel_CheckedChanged(System::Object^ sender, System::EventArgs^ e)
-	{
-		RenderBlueChannel = checkBoxBlueChannel->Checked;
-	}
-
 	#pragma region Windows Form Designer generated code
 		/// <summary>
 		/// Required method for Designer support - do not modify
@@ -73,106 +76,265 @@ namespace OpenGL {
 		/// </summary>
 		void InitializeComponent(void)
 		{
-			this->checkBoxRedChannel = (gcnew System::Windows::Forms::CheckBox());
-			this->checkBoxGreenChannel = (gcnew System::Windows::Forms::CheckBox());
-			this->checkBoxBlueChannel = (gcnew System::Windows::Forms::CheckBox());
-			this->rgbSlider = (gcnew System::Windows::Forms::TrackBar());
-			this->label1 = (gcnew System::Windows::Forms::Label());
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->rgbSlider))->BeginInit();
+			this->colorLabel = (gcnew System::Windows::Forms::Label());
+			this->rotationLabel = (gcnew System::Windows::Forms::Label());
+			this->positionLabel = (gcnew System::Windows::Forms::Label());
+			this->rotationSlider = (gcnew System::Windows::Forms::TrackBar());
+			this->labelR = (gcnew System::Windows::Forms::Label());
+			this->labelG = (gcnew System::Windows::Forms::Label());
+			this->labelB = (gcnew System::Windows::Forms::Label());
+			this->lightSliderR = (gcnew System::Windows::Forms::TrackBar());
+			this->lightSliderG = (gcnew System::Windows::Forms::TrackBar());
+			this->lightSliderB = (gcnew System::Windows::Forms::TrackBar());
+			this->labelX = (gcnew System::Windows::Forms::Label());
+			this->labelY = (gcnew System::Windows::Forms::Label());
+			this->labelZ = (gcnew System::Windows::Forms::Label());
+			this->earthSliderX = (gcnew System::Windows::Forms::TrackBar());
+			this->earthSliderY = (gcnew System::Windows::Forms::TrackBar());
+			this->earthSliderZ = (gcnew System::Windows::Forms::TrackBar());
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->rotationSlider))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->lightSliderR))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->lightSliderG))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->lightSliderB))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->earthSliderX))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->earthSliderY))->BeginInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->earthSliderZ))->BeginInit();
 			this->SuspendLayout();
 			// 
-			// checkBoxRedChannel
+			// colorLabel
 			// 
-			this->checkBoxRedChannel->AutoSize = true;
-			this->checkBoxRedChannel->Checked = true;
-			this->checkBoxRedChannel->CheckState = System::Windows::Forms::CheckState::Checked;
-			this->checkBoxRedChannel->Location = System::Drawing::Point(34, 32);
-			this->checkBoxRedChannel->Margin = System::Windows::Forms::Padding(2);
-			this->checkBoxRedChannel->Name = L"checkBoxRedChannel";
-			this->checkBoxRedChannel->Size = System::Drawing::Size(42, 16);
-			this->checkBoxRedChannel->TabIndex = 0;
-			this->checkBoxRedChannel->Text = L"Red";
-			this->checkBoxRedChannel->UseVisualStyleBackColor = true;
-			this->checkBoxRedChannel->CheckedChanged += gcnew System::EventHandler(this, &ToolWindow::checkBoxRedChannel_CheckedChanged);
-			// 
-			// checkBoxGreenChannel
-			// 
-			this->checkBoxGreenChannel->AutoSize = true;
-			this->checkBoxGreenChannel->Checked = true;
-			this->checkBoxGreenChannel->CheckState = System::Windows::Forms::CheckState::Checked;
-			this->checkBoxGreenChannel->Location = System::Drawing::Point(34, 67);
-			this->checkBoxGreenChannel->Margin = System::Windows::Forms::Padding(2);
-			this->checkBoxGreenChannel->Name = L"checkBoxGreenChannel";
-			this->checkBoxGreenChannel->Size = System::Drawing::Size(54, 16);
-			this->checkBoxGreenChannel->TabIndex = 1;
-			this->checkBoxGreenChannel->Text = L"Green";
-			this->checkBoxGreenChannel->UseVisualStyleBackColor = true;
-			this->checkBoxGreenChannel->CheckedChanged += gcnew System::EventHandler(this, &ToolWindow::checkBoxGreenChannel_CheckedChanged);
-			// 
-			// checkBoxBlueChannel
-			// 
-			this->checkBoxBlueChannel->AutoSize = true;
-			this->checkBoxBlueChannel->Checked = true;
-			this->checkBoxBlueChannel->CheckState = System::Windows::Forms::CheckState::Checked;
-			this->checkBoxBlueChannel->Location = System::Drawing::Point(34, 108);
-			this->checkBoxBlueChannel->Margin = System::Windows::Forms::Padding(2);
-			this->checkBoxBlueChannel->Name = L"checkBoxBlueChannel";
-			this->checkBoxBlueChannel->Size = System::Drawing::Size(48, 16);
-			this->checkBoxBlueChannel->TabIndex = 2;
-			this->checkBoxBlueChannel->Text = L"Blue";
-			this->checkBoxBlueChannel->UseVisualStyleBackColor = true;
-			this->checkBoxBlueChannel->CheckedChanged += gcnew System::EventHandler(this, &ToolWindow::checkBoxBlueChannel_CheckedChanged);
-			// 
-			// rgbSlider
-			// 
-			this->rgbSlider->Location = System::Drawing::Point(108, 141);
-			this->rgbSlider->Maximum = 100;
-			this->rgbSlider->Name = L"rgbSlider";
-			this->rgbSlider->Size = System::Drawing::Size(114, 45);
-			this->rgbSlider->TabIndex = 3;
-			this->rgbSlider->TickStyle = System::Windows::Forms::TickStyle::None;
-			this->rgbSlider->Value = this->rgbSlider->Maximum;
-			this->rgbSlider->Scroll += gcnew System::EventHandler(this, &ToolWindow::rgbSlider_Scroll);
-			// 
-			// label1
-			// 
-			this->label1->AutoSize = true;
-			this->label1->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->colorLabel->AutoSize = true;
+			this->colorLabel->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(134)));
-			this->label1->Location = System::Drawing::Point(31, 143);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(77, 14);
-			this->label1->TabIndex = 5;
-			this->label1->Text = L"Intensity:";
+			this->colorLabel->Location = System::Drawing::Point(12, 9);
+			this->colorLabel->Name = L"colorLabel";
+			this->colorLabel->Size = System::Drawing::Size(84, 14);
+			this->colorLabel->TabIndex = 5;
+			this->colorLabel->Text = L"Light Color";
+			// 
+			// rotationLabel
+			// 
+			this->rotationLabel->AutoSize = true;
+			this->rotationLabel->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->rotationLabel->Location = System::Drawing::Point(12, 98);
+			this->rotationLabel->Name = L"rotationLabel";
+			this->rotationLabel->Size = System::Drawing::Size(126, 14);
+			this->rotationLabel->TabIndex = 11;
+			this->rotationLabel->Text = L"Sun Rotation Rate";
+			// 
+			// positionLabel
+			// 
+			this->positionLabel->AutoSize = true;
+			this->positionLabel->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->positionLabel->Location = System::Drawing::Point(12, 146);
+			this->positionLabel->Name = L"positionLabel";
+			this->positionLabel->Size = System::Drawing::Size(105, 14);
+			this->positionLabel->TabIndex = 13;
+			this->positionLabel->Text = L"Earth Position";
+			// 
+			// rotationSlider
+			// 
+			this->rotationSlider->Location = System::Drawing::Point(176, 98);
+			this->rotationSlider->Maximum = 100;
+			this->rotationSlider->Name = L"rotationSlider";
+			this->rotationSlider->Size = System::Drawing::Size(246, 45);
+			this->rotationSlider->TabIndex = 12;
+			this->rotationSlider->TickFrequency = 5;
+			this->rotationSlider->Value = (SunRotation / 0.1f) * this->rotationSlider->Maximum;
+			this->rotationSlider->Scroll += gcnew System::EventHandler(this, &ToolWindow::rotation_Scroll);
+			// 
+			// labelR
+			// 
+			this->labelR->AutoSize = true;
+			this->labelR->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->labelR->Location = System::Drawing::Point(156, 9);
+			this->labelR->Name = L"labelR";
+			this->labelR->Size = System::Drawing::Size(14, 14);
+			this->labelR->TabIndex = 6;
+			this->labelR->Text = L"R";
+			// 
+			// labelG
+			// 
+			this->labelG->AutoSize = true;
+			this->labelG->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->labelG->Location = System::Drawing::Point(156, 36);
+			this->labelG->Name = L"labelG";
+			this->labelG->Size = System::Drawing::Size(14, 14);
+			this->labelG->TabIndex = 8;
+			this->labelG->Text = L"G";
+			// 
+			// labelB
+			// 
+			this->labelB->AutoSize = true;
+			this->labelB->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->labelB->Location = System::Drawing::Point(156, 67);
+			this->labelB->Name = L"labelB";
+			this->labelB->Size = System::Drawing::Size(14, 14);
+			this->labelB->TabIndex = 10;
+			this->labelB->Text = L"B";
+			// 
+			// lightSliderR
+			// 
+			this->lightSliderR->Location = System::Drawing::Point(176, 9);
+			this->lightSliderR->Maximum = 255;
+			this->lightSliderR->Name = L"lightSliderR";
+			this->lightSliderR->Size = System::Drawing::Size(246, 45);
+			this->lightSliderR->TabIndex = 3;
+			this->lightSliderR->TickFrequency = 10;
+			this->lightSliderR->Value = this->lightSliderR->Maximum * LightColorR;
+			this->lightSliderR->Scroll += gcnew System::EventHandler(this, &ToolWindow::rSlider_Scroll);
+			// 
+			// lightSliderG
+			// 
+			this->lightSliderG->Location = System::Drawing::Point(176, 36);
+			this->lightSliderG->Maximum = 255;
+			this->lightSliderG->Name = L"lightSliderG";
+			this->lightSliderG->Size = System::Drawing::Size(246, 45);
+			this->lightSliderG->TabIndex = 7;
+			this->lightSliderG->TickFrequency = 10;
+			this->lightSliderG->Value = this->lightSliderG->Maximum * LightColorG;
+			this->lightSliderG->Scroll += gcnew System::EventHandler(this, &ToolWindow::gSlider_Scroll);
+			// 
+			// lightSliderB
+			// 
+			this->lightSliderB->Location = System::Drawing::Point(176, 67);
+			this->lightSliderB->Maximum = 255;
+			this->lightSliderB->Name = L"lightSliderB";
+			this->lightSliderB->Size = System::Drawing::Size(246, 45);
+			this->lightSliderB->TabIndex = 9;
+			this->lightSliderB->TickFrequency = 10;
+			this->lightSliderB->Value = this->lightSliderB->Maximum * LightColorB;
+			this->lightSliderB->Scroll += gcnew System::EventHandler(this, &ToolWindow::bSlider_Scroll);
+			// 
+			// labelX
+			// 
+			this->labelX->AutoSize = true;
+			this->labelX->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->labelX->Location = System::Drawing::Point(156, 146);
+			this->labelX->Name = L"labelX";
+			this->labelX->Size = System::Drawing::Size(14, 14);
+			this->labelX->TabIndex = 15;
+			this->labelX->Text = L"X";
+			// 
+			// labelY
+			// 
+			this->labelY->AutoSize = true;
+			this->labelY->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->labelY->Location = System::Drawing::Point(156, 173);
+			this->labelY->Name = L"labelY";
+			this->labelY->Size = System::Drawing::Size(14, 14);
+			this->labelY->TabIndex = 17;
+			this->labelY->Text = L"Y";
+			// 
+			// labelZ
+			// 
+			this->labelZ->AutoSize = true;
+			this->labelZ->Font = (gcnew System::Drawing::Font(L"SimSun", 10, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(134)));
+			this->labelZ->Location = System::Drawing::Point(156, 204);
+			this->labelZ->Name = L"labelZ";
+			this->labelZ->Size = System::Drawing::Size(14, 14);
+			this->labelZ->TabIndex = 19;
+			this->labelZ->Text = L"Z";
+			// 
+			// earthSliderX
+			// 
+			this->earthSliderX->Location = System::Drawing::Point(176, 146);
+			this->earthSliderX->Maximum = 100;
+			this->earthSliderX->Name = L"earthSliderX";
+			this->earthSliderX->Size = System::Drawing::Size(246, 45);
+			this->earthSliderX->TabIndex = 14;
+			this->earthSliderX->TickFrequency = 5;
+			this->earthSliderX->Value = (EarthPositionX + 1000) / 2000 * this->earthSliderX->Maximum;
+			this->earthSliderX->Scroll += gcnew System::EventHandler(this, &ToolWindow::xSlider_Scroll);
+			// 
+			// earthSliderY
+			// 
+			this->earthSliderY->Location = System::Drawing::Point(176, 173);
+			this->earthSliderY->Maximum = 100;
+			this->earthSliderY->Name = L"earthSliderY";
+			this->earthSliderY->Size = System::Drawing::Size(246, 45);
+			this->earthSliderY->TabIndex = 16;
+			this->earthSliderY->TickFrequency = 5;
+			this->earthSliderY->Value = (EarthPositionY + 1000) / 2000 * this->earthSliderY->Maximum;
+			this->earthSliderY->Scroll += gcnew System::EventHandler(this, &ToolWindow::ySlider_Scroll);
+			// 
+			// earthSliderZ
+			// 
+			this->earthSliderZ->Location = System::Drawing::Point(176, 204);
+			this->earthSliderZ->Maximum = 100;
+			this->earthSliderZ->Name = L"earthSliderZ";
+			this->earthSliderZ->Size = System::Drawing::Size(246, 45);
+			this->earthSliderZ->TabIndex = 18;
+			this->earthSliderZ->TickFrequency = 5;
+			this->earthSliderZ->Value = (EarthPositionZ + 1000) / 2000 * this->earthSliderZ->Maximum;
+			this->earthSliderZ->Scroll += gcnew System::EventHandler(this, &ToolWindow::zSlider_Scroll);
 			// 
 			// ToolWindow
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 12);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(275, 191);
-			this->Controls->Add(this->label1);
-			this->Controls->Add(this->rgbSlider);
-			this->Controls->Add(this->checkBoxBlueChannel);
-			this->Controls->Add(this->checkBoxGreenChannel);
-			this->Controls->Add(this->checkBoxRedChannel);
+			this->ClientSize = System::Drawing::Size(434, 248);
+			this->Controls->Add(this->labelZ);
+			this->Controls->Add(this->earthSliderZ);
+			this->Controls->Add(this->labelY);
+			this->Controls->Add(this->earthSliderY);
+			this->Controls->Add(this->labelX);
+			this->Controls->Add(this->earthSliderX);
+			this->Controls->Add(this->positionLabel);
+			this->Controls->Add(this->rotationSlider);
+			this->Controls->Add(this->rotationLabel);
+			this->Controls->Add(this->labelB);
+			this->Controls->Add(this->lightSliderB);
+			this->Controls->Add(this->labelG);
+			this->Controls->Add(this->lightSliderG);
+			this->Controls->Add(this->labelR);
+			this->Controls->Add(this->colorLabel);
+			this->Controls->Add(this->lightSliderR);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedToolWindow;
 			this->Margin = System::Windows::Forms::Padding(2);
 			this->Name = L"ToolWindow";
 			this->Text = L"ToolWindow";
 			this->TopMost = true;
-			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->rgbSlider))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->rotationSlider))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->lightSliderR))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->lightSliderG))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->lightSliderB))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->earthSliderX))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->earthSliderY))->EndInit();
+			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->earthSliderZ))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 	#pragma endregion
-	private: System::Void rgbSlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
-		float scale = (float)rgbSlider->Value / (float)rgbSlider->Maximum;
-		RenderRedChannel = checkBoxRedChannel->Checked * scale;
-		RenderGreenChannel = checkBoxGreenChannel->Checked * scale;
-		RenderBlueChannel = checkBoxBlueChannel->Checked * scale;
-
-		std::cout << "RGB: (" << RenderRedChannel<< ", " << RenderGreenChannel << ", " << RenderBlueChannel << ")\n";
+	private: System::Void rSlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		LightColorR = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum;
+	}
+	private: System::Void gSlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		LightColorG = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum;
+	}
+	private: System::Void bSlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		LightColorB = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum;
+	}
+	private: System::Void rotation_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		SunRotation = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum * 0.05f;
+	}
+	private: System::Void xSlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		EarthPositionX = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum * 2000 - 1000;
+	}
+	private: System::Void ySlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		EarthPositionY = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum * 2000 - 1000;
+	}
+	private: System::Void zSlider_Scroll(System::Object^ sender, System::EventArgs^ e) {
+		EarthPositionZ = (float)((TrackBar^)sender)->Value / (float)((TrackBar^)sender)->Maximum * 2000 - 1000;
 	}
 };
 }

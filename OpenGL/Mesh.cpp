@@ -22,10 +22,6 @@ void Mesh::Create(Shader* _shader)
     {
         texture1->LoadTexture(Get(meshSettings, "DiffuseTexture").ToString());
     }
-    else
-    {
-        texture1->LoadTexture("../Assets/Textures/Tacos.jpg");
-    }
 
     json::JSON vertexArr = Get(meshSettings, "VertexData");
     json::JSON indexArr = Get(meshSettings, "IndexData");
@@ -46,6 +42,7 @@ void Mesh::Create(Shader* _shader)
     }
     SetPosition(LoadVec3FromJson(Get(meshSettings, "Position")));
     SetScale(LoadVec3FromJson(Get(meshSettings, "Scale")));
+    deltaRotation = glm::vec3(0.0f, (float)Get(meshSettings, "RotationRate").ToFloat(), 0.0f);
 
     glGenBuffers(1, &vertexBuffer);
     glBindBuffer(GL_ARRAY_BUFFER, vertexBuffer);
@@ -112,12 +109,13 @@ void Mesh::SetShaderVariables(glm::mat4 _pv)
 
 void Mesh::CalculateTransform()
 {
-    SetRotation(GetRotation() + glm::vec3(0.0f, (float)Get(meshSettings, "RotationRate").ToFloat(), 0.0f));
+    rotation += deltaRotation;
     world = glm::translate(glm::mat4(1.0f), position);
     world = glm::rotate(world, rotation.x, glm::vec3(1, 0, 0));
     world = glm::rotate(world, rotation.y, glm::vec3(0, 1, 0));
     world = glm::rotate(world, rotation.z, glm::vec3(0, 0, 1));
     world = glm::scale(world, scale);
+    world = parent * world;
 }
 
 void Mesh::Render(glm::mat4 _pv)
