@@ -134,11 +134,6 @@ void Mesh::Render(glm::mat4 _pv)
     glDisableVertexAttribArray(shader->GetAttrTexTranslation());
 }
 
-void Mesh::RotateWorld(float _angle, glm::vec3 axis)
-{
-    world = glm::rotate(world, _angle, axis);
-}
-
 void Mesh::MoveTexture(float _dx, float _dy)
 {
     texTranslation += glm::vec2(_dx, _dy);
